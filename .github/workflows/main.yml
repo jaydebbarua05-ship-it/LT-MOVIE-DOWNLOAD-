@@ -1,0 +1,26 @@
+name: LT Movie Download
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Movie Catalogue
+        run: |
+          if [ -f movies.json ]; then
+            echo "Movie catalogue found"
+          else
+            echo "movies.json not found"
+          fi
