@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>LT MOVIE DOWNLOAD</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+body{
+  font-family:Arial,sans-serif;
+  background:#090b14;
+  color:#fff;
+}
+header{
+  background:#111629;
+  padding:17px 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #252d45;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  font-size:20px;
+  font-weight:900;
+  color:#ff9c35;
+}
+.home-btn,.back-btn{
+  background:#ff8b25;
+  color:#111;
+  border:0;
+  border-radius:8px;
+  padding:10px 15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero{
+  padding:28px 15px;
+  text-align:center;
+  background:linear-gradient(135deg,#171b38,#321a39,#101827);
+}
+.hero h1{
+  font-size:27px;
+  margin-bottom:9px;
+}
+.hero p{
+  color:#c5c8d5;
+  font-size:14px;
+}
+.section-title{
+  padding:20px 15px 13px;
+  font-size:20px;
+}
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  padding:0 13px 25px;
+}
+.category-card{
+  background:#171d30;
+  border:1px solid #303851;
+  border-radius:13px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
+}
+.category-card:active{
+  transform:scale(.97);
+}
+.category-poster{
+  height:180px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:12px;
+  position:relative;
+  overflow:hidden;
+}
+.category-poster:before{
+  content:"";
+  position:absolute;
+  width:170px;
+  height:170px;
+  border:2px solid #ffffff25;
+  border-radius:50%;
+}
+.category-poster .symbol{
+  font-size:57px;
+  z-index:1;
+  margin-bottom:10px;
+}
+.category-poster h2{
+  font-size:19px;
+  z-index:1;
+  text-shadow:0 2px 8px #000;
+}
+.category-poster small{
+  margin-top:7px;
+  font-size:10px;
+  letter-spacing:3px;
+  z-index:1;
+}
+.bollywood{
+  background:linear-gradient(145deg,#7c1c2c,#e45a25,#27112e);
+}
+.hollywood{
+  background:linear-gradient(145deg,#101d53,#2766a8,#17152d);
+}
+.south{
+  background:linear-gradient(145deg,#14513c,#b17b23,#321c20);
+}
+.cartoon{
+  background:linear-gradient(145deg,#4d2391,#e34a9b,#f3a62a);
+}
+.category-name{
+  padding:13px 8px;
+  text-align:center;
+  font-size:15px;
+  font-weight:bold;
+}
+#moviesPage{
+  display:none;
+  padding-bottom:30px;
+}
+.movie-header{
+  padding:17px 14px;
+}
+.movie-header h2{
+  margin-bottom:13px;
+  font-size:22px;
+}
+.search-box{
+  width:100%;
+  padding:13px;
+  border:1px solid #343d59;
+  border-radius:9px;
+  background:#151c2e;
+  color:white;
+  outline:none;
+  font-size:15px;
+}
+.movie-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  padding:0 13px;
+}
+.movie-card{
+  background:#171d30;
+  border:1px solid #303851;
+  border-radius:12px;
+  overflow:hidden;
+}
+.movie-poster{
+  height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:12px;
+  background:linear-gradient(145deg,#242d55,#7b3157,#161c2e);
+}
+.movie-poster .movie-icon{
+  font-size:48px;
+  margin-bottom:12px;
+}
+.movie-poster strong{
+  font-size:16px;
+}
+.movie-info{
+  padding:12px;
+}
+.movie-info h3{
+  font-size:15px;
+  margin-bottom:6px;
+}
+.movie-info .language{
+  color:#aab2c8;
+  font-size:12px;
+  margin-bottom:12px;
+}
+.price-list{
+  background:#101629;
+  border-radius:8px;
+  padding:9px;
+  margin-bottom:12px;
+}
+.price-row{
+  display:flex;
+  justify-content:space-between;
+  padding:5px 0;
+  font-size:12px;
+  border-bottom:1px solid #29314a;
+}
+.price-row:last-child{
+  border:0;
+}
+.price-row b{
+  color:#ffad4c;
+}
+.select-btn{
+  width:100%;
+  background:#ff902d;
+  color:#17100a;
+  padding:11px 5px;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px 10px;
+  color:#b7bfd2;
+}
+footer{
+  text-align:center;
+  padding:22px 10px;
+  color:#929bb2;
+  font-size:12px;
+  border-top:1px solid #252d45;
+  margin-top:20px;
+}
+.modal-bg{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:30;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+.modal{
+  width:100%;
+  max-width:380px;
+  background:#171e32;
+  border:1px solid #3a4563;
+  border-radius:15px;
+  padding:20px;
+}
+.modal h2{
+  font-size:20px;
+  margin-bottom:8px;
+}
+.modal p{
+  color:#bdc5d7;
+  font-size:13px;
+  margin-bottom:15px;
+}
+.quality-option{
+  display:flex;
+  justify-content:space-between;
+  padding:13px;
+  background:#101629;
+  border:1px solid #303a55;
+  border-radius:8px;
+  margin:8px 0;
+  cursor:pointer;
+}
+.quality-option b{
+  color:#ffad4c;
+}
+.modal-actions{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+.modal-actions button{
+  flex:1;
+  padding:12px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.continue-btn{
+  background:#ff902d;
+}
+.close-btn{
+  background:#35405c;
+  color:white;
+}
+@media(min-width:700px){
+  .category-grid,.movie-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    max-width:1100px;
+    margin:auto;
+  }
+  .category-poster{
+    height:230px;
+  }
+  .movie-poster{
+    height:240px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LT MOVIE DOWNLOAD</div>
+  <button class="home-btn" onclick="goHome()">HOME</button>
+</header>
+
+<section class="hero">
+  <h1>LT MOVIE DOWNLOAD</h1>
+  <p>Explore Movies By Category</p>
+</section>
+
+<!-- HOME PAGE -->
+<section id="homePage">
+  <h2 class="section-title">Movie Categories</h2>
+
+  <div class="category-grid">
+
+    <div class="category-card" onclick="openCategory('Bollywood')">
+      <div class="category-poster bollywood">
+        <div class="symbol">🎬</div>
+        <h2>BOLLYWOOD</h2>
+        <small>MOVIES</small>
+      </div>
+      <div class="category-name">Bollywood Movies</div>
+    </div>
+
+    <div class="category-card" onclick="openCategory('Hollywood')">
+      <div class="category-poster hollywood">
+        <div class="symbol">🎥</div>
+        <h2>HOLLYWOOD</h2>
+        <small>MOVIES</small>
+      </div>
+      <div class="category-name">Hollywood Movies</div>
+    </div>
+
+    <div class="category-card" onclick="openCategory('South')">
+      <div class="category-poster south">
+        <div class="symbol">🎞️</div>
+        <h2>SOUTH</h2>
+        <small>MOVIES</small>
+      </div>
+      <div class="category-name">South Movies</div>
+    </div>
+
+    <div class="category-card" onclick="openCategory('Cartoon')">
+      <div class="category-poster cartoon">
+        <div class="symbol">🎨</div>
+        <h2>CARTOON</h2>
+        <small>MOVIES</small>
+      </div>
+      <div class="category-name">Cartoon Movies</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MOVIES PAGE -->
+<section id="moviesPage">
+  <div class="movie-header">
+    <button class="back-btn" onclick="goHome()">← BACK</button>
+    <h2 id="categoryTitle" style="margin-top:17px">Movies</h2>
+    <input
+      type="search"
+      id="searchInput"
+      class="search-box"
+      placeholder="Search movies..."
+      oninput="renderMovies()"
+    >
+  </div>
+
+  <div class="movie-grid" id="movieList"></div>
+</section>
+
+<footer>
+  LT MOVIE DOWNLOAD<br>
+  Demo movie catalogue
+</footer>
+
+<!-- QUALITY MODAL -->
+<div class="modal-bg" id="modalBg" onclick="outsideClose(event)">
+  <div class="modal">
+    <h2 id="modalMovie">Select Quality</h2>
+    <p>Choose your preferred quality</p>
+
+    <div id="qualityOptions"></div>
+
+    <div class="modal-actions">
+      <button class="close-btn" onclick="closeModal()">CLOSE</button>
+      <button class="continue-btn" onclick="demoContinue()">CONTINUE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const commonPrices = [
+  {quality:"360p",price:20},
+  {quality:"480p",price:30},
+  {quality:"720p",price:40},
+  {quality:"1080p",price:50},
+  {quality:"4K",price:80}
+];
+
+/*
+  Demo entries only.
+  Replace these fictional entries with content
+  you own or are authorized to distribute.
+*/
+const moviesData = [
+  {
+    id:1,
+    name:"Bollywood Demo 1",
+    category:"Bollywood",
+    language:"Hindi",
+    icon:"🎬"
+  },
+  {
+    id:2,
+    name:"Bollywood Demo 2",
+    category:"Bollywood",
+    language:"Hindi",
+    icon:"🎭"
+  },
+  {
+    id:3,
+    name:"Hollywood Demo 1",
+    category:"Hollywood",
+    language:"English",
+    icon:"🎥"
+  },
+  {
+    id:4,
+    name:"Hollywood Demo 2",
+    category:"Hollywood",
+    language:"English",
+    icon:"🌟"
+  },
+  {
+    id:5,
+    name:"South Demo 1",
+    category:"South",
+    language:"South Indian",
+    icon:"🎞️"
+  },
+  {
+    id:6,
+    name:"South Demo 2",
+    category:"South",
+    language:"South Indian",
+    icon:"🎬"
+  },
+  {
+    id:7,
+    name:"Cartoon Demo 1",
+    category:"Cartoon",
+    language:"Animation",
+    icon:"🐻"
+  },
+  {
+    id:8,
+    name:"Cartoon Demo 2",
+    category:"Cartoon",
+    language:"Animation",
+    icon:"🦊"
+  }
+];
+
+let currentCategory = "";
+let selectedMovie = null;
+let selectedPrice = null;
+
+function openCategory(category){
+  currentCategory = category;
+
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("moviesPage").style.display = "block";
+
+  document.getElementById("categoryTitle").textContent =
+    category + " Movies";
+
+  document.getElementById("searchInput").value = "";
+
+  renderMovies();
+
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  document.getElementById("homePage").style.display = "block";
+  document.getElementById("moviesPage").style.display = "none";
+
+  closeModal();
+  window.scrollTo(0,0);
+}
+
+function renderMovies(){
+  const list = document.getElementById("movieList");
+
+  const search = document
+    .getElementById("searchInput")
+    .value.toLowerCase()
+    .trim();
+
+  const filtered = moviesData.filter(movie =>
+    movie.category === currentCategory &&
+    movie.name.toLowerCase().includes(search)
+  );
+
+  if(filtered.length === 0){
+    list.innerHTML =
+      '<div class="empty">No movies found.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(movie => `
+    <div class="movie-card">
+
+      <div class="movie-poster">
+        <div class="movie-icon">${movie.icon}</div>
+        <strong>${escapeHTML(movie.name)}</strong>
+      </div>
+
+      <div class="movie-info">
+        <h3>${escapeHTML(movie.name)}</h3>
+        <div class="language">
+          ${escapeHTML(movie.language)}
+        </div>
+
+        <div class="price-list">
+          ${commonPrices.map(item => `
+            <div class="price-row">
+              <span>${item.quality}</span>
+              <b>₹${item.price}</b>
+            </div>
+          `).join("")}
+        </div>
+
+        <button
+          class="select-btn"
+          onclick="buyMovie(${movie.id})"
+        >
+          SELECT QUALITY
+        </button>
+      </div>
+
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function buyMovie(id){
+  selectedMovie = moviesData.find(movie => movie.id === id);
+
+  if(!selectedMovie) return;
+
+  document.getElementById("modalMovie").textContent =
+    selectedMovie.name;
+
+  document.getElementById("qualityOptions").innerHTML =
+    commonPrices.map((item,index) => `
+      <div class="quality-option"
+           onclick="selectQuality(${index})">
+        <span>${item.quality}</span>
+        <b>₹${item.price}</b>
+      </div>
+    `).join("");
+
+  selectedPrice = null;
+
+  document.getElementById("modalBg").style.display = "flex";
+}
+
+function selectQuality(index){
+  selectedPrice = commonPrices[index];
+
+  document.querySelectorAll(".quality-option").forEach(
+    (option,i) => {
+      option.style.borderColor =
+        i === index ? "#ff902d" : "#303a55";
+    }
+  );
+}
+
+function closeModal(){
+  document.getElementById("modalBg").style.display = "none";
+  selectedMovie = null;
+  selectedPrice = null;
+}
+
+function outsideClose(event){
+  if(event.target.id === "modalBg"){
+    closeModal();
+  }
+}
+
+function demoContinue(){
+  if(!selectedPrice){
+    alert("Please select a quality first.");
+    return;
+  }
+
+  alert(
+    "Demo only. No payment or movie download is enabled."
+  );
+}
+</script>
+
+</body>
+</html>
