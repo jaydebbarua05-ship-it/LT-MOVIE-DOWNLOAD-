@@ -3,172 +3,58 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b14">
 <title>LT MOVIE DOWNLOAD</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#090b14;
- color:#fff;
+body{margin:0;background:#090b14;color:white;font-family:Arial,sans-serif}
+header{text-align:center;background:#111827;padding:20px;border-bottom:1px solid #344158}
+header h1{color:#ffca28;margin:0;font-size:25px}
+header p{color:#aab5c8;margin:7px 0 0}
+.topbar{display:flex;gap:8px;padding:14px;max-width:1100px;margin:auto}
+input,select{
+ width:100%;padding:12px;background:#151e30;
+ border:1px solid #344158;border-radius:8px;color:white;
 }
-header{
- background:#111827;
- padding:18px 15px;
- text-align:center;
- border-bottom:1px solid #293246;
-}
-header h1{
- margin:0;
- color:#ffcc33;
- font-size:25px;
-}
-header p{
- margin:7px 0 0;
- color:#aab3c5;
- font-size:13px;
-}
-.topbar{
- display:flex;
- gap:9px;
- padding:14px;
-}
-.topbar input{
- flex:1;
- min-width:0;
- padding:13px;
- border:1px solid #303b50;
- border-radius:9px;
- background:#151d2d;
- color:white;
- outline:none;
-}
-button{
- border:0;
- border-radius:9px;
- padding:11px 15px;
- font-weight:bold;
- cursor:pointer;
-}
-.home-btn{background:#ffcc33;color:#111}
-.back-btn{background:#26344b;color:white}
-main{padding:14px}
-.section-title{
- font-size:19px;
- margin:10px 0 15px;
-}
-.category-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
-}
-.category{
- position:relative;
- height:155px;
- overflow:hidden;
- border-radius:13px;
- border:1px solid #35415a;
- display:flex;
- align-items:end;
- padding:13px;
- cursor:pointer;
- background:linear-gradient(135deg,#243b55,#141e30);
-}
-.category:nth-child(2){
- background:linear-gradient(135deg,#642b73,#25113c);
-}
-.category:nth-child(3){
- background:linear-gradient(135deg,#a04400,#3b1900);
-}
-.category:nth-child(4){
- background:linear-gradient(135deg,#087f8c,#102d47);
-}
-.category img{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- object-fit:cover;
- opacity:.55;
-}
-.category::after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(transparent,rgba(0,0,0,.85));
-}
-.category span{
- position:relative;
- z-index:1;
- font-size:17px;
- font-weight:bold;
-}
-#moviePage{display:none}
-.movie-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
-}
-.movie-card{
- background:#151d2d;
- border:1px solid #303b50;
- border-radius:12px;
- overflow:hidden;
-}
-.movie-card img{
- width:100%;
- height:190px;
- object-fit:cover;
- background:#222c3d;
-}
-.movie-info{padding:11px}
-.movie-info h3{
- margin:0 0 8px;
- font-size:15px;
-}
-.movie-info p{
- color:#aab3c5;
- font-size:12px;
- margin:5px 0;
-}
-.quality{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:6px;
- margin-top:10px;
-}
-.quality button{
- background:#26344b;
- color:#fff;
- font-size:12px;
- padding:9px 5px;
-}
-.quality button.active{
- background:#ffcc33;
- color:#111;
-}
-.empty{
- text-align:center;
- padding:35px 12px;
- color:#aab3c5;
- background:#151d2d;
- border-radius:12px;
-}
-footer{
- text-align:center;
- padding:22px 10px;
- color:#8490a5;
- border-top:1px solid #293246;
- margin-top:25px;
- font-size:13px;
-}
+button{border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer}
+.home{background:#ffca28;color:#111}
+.back{background:#344158;color:white}
+.admin{background:#263d60;color:white}
+main{max-width:1100px;margin:auto;padding:14px}
+h2{font-size:20px;margin:12px 0}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.category{height:155px;border-radius:12px;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#254b72,#111827)}
+.category:nth-child(2){background:linear-gradient(135deg,#642b73,#25113c)}
+.category:nth-child(3){background:linear-gradient(135deg,#a04400,#3b1900)}
+.category:nth-child(4){background:linear-gradient(135deg,#087f8c,#102d47)}
+.category img{width:100%;height:100%;object-fit:cover;opacity:.65}
+.category strong{position:absolute;bottom:13px;left:12px;text-shadow:0 2px 5px black}
+#moviePage,#adminPage{display:none}
+.movie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
+.movie{background:#151e30;border:1px solid #344158;border-radius:12px;overflow:hidden}
+.movie>img{width:100%;height:185px;object-fit:cover;background:#26344b}
+.info{padding:11px}
+.info h3{font-size:15px;margin:0 0 8px}
+.info p{font-size:12px;color:#aab5c8}
+.qualities{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.qualities button{background:#344158;color:white;font-size:12px;padding:9px 3px}
+.qualities button.active{background:#ffca28;color:#111}
+.selection{color:#ffca28!important}
+.empty{text-align:center;padding:28px;background:#151e30;border-radius:10px;color:#aab5c8}
+.form-box{background:#151e30;border:1px solid #344158;border-radius:12px;padding:15px;margin-top:15px}
+.form-box label{display:block;margin:13px 0 7px;font-size:13px;color:#ffca28}
+.form-box button{margin-top:12px}
+.save{background:#ffca28;color:#111;width:100%}
+.preview{max-width:150px;max-height:150px;object-fit:contain;margin-top:10px}
+.qr-preview{max-width:150px;max-height:150px;object-fit:contain;margin-top:10px}
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.price-row span{font-size:13px;color:#d5dbea;align-self:center}
+footer{text-align:center;padding:22px;color:#8490a5;border-top:1px solid #293246;margin-top:25px}
 @media(min-width:700px){
- main{max-width:950px;margin:auto}
- .category-grid{grid-template-columns:repeat(4,1fr)}
- .movie-grid{grid-template-columns:repeat(4,1fr)}
+.categories{grid-template-columns:repeat(4,1fr)}
+.movie-grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
@@ -176,195 +62,312 @@ footer{
 <body>
 
 <header>
- <h1>LT MOVIE DOWNLOAD</h1>
- <p>Movie Catalogue</p>
+<h1>LT MOVIE DOWNLOAD</h1>
+<p>Movie Catalogue</p>
 </header>
 
 <div class="topbar">
- <input id="searchBox" type="search" placeholder="Search movies..." oninput="searchMovies()">
- <button class="home-btn" onclick="goHome()">HOME</button>
+<input id="search" placeholder="Search movie..." oninput="renderMovies()">
+<button class="home" onclick="goHome()">HOME</button>
+<button class="admin" onclick="openAdmin()">ADD</button>
 </div>
 
 <main>
 
 <section id="homePage">
- <h2 class="section-title">Movie Categories</h2>
+<h2>Movie Categories</h2>
+<div class="categories">
 
- <div class="category-grid">
+<div class="category" onclick="openCategory('Bollywood')">
+<img src="./posters/bollywood.jpg" onerror="this.style.display='none'" alt="">
+<strong>Bollywood Movies</strong>
+</div>
 
-  <div class="category" onclick="openCategory('Bollywood')">
-   <img src="./posters/bollywood.jpg" alt="" onerror="this.style.display='none'">
-   <span>Bollywood Movies</span>
-  </div>
+<div class="category" onclick="openCategory('Hollywood')">
+<img src="./posters/hollywood.jpg" onerror="this.style.display='none'" alt="">
+<strong>Hollywood Movies</strong>
+</div>
 
-  <div class="category" onclick="openCategory('Hollywood')">
-   <img src="./posters/hollywood.jpg" alt="" onerror="this.style.display='none'">
-   <span>Hollywood Movies</span>
-  </div>
+<div class="category" onclick="openCategory('South')">
+<img src="./posters/south.jpg" onerror="this.style.display='none'" alt="">
+<strong>South Movies</strong>
+</div>
 
-  <div class="category" onclick="openCategory('South')">
-   <img src="./posters/south.jpg" alt="" onerror="this.style.display='none'">
-   <span>South Movies</span>
-  </div>
+<div class="category" onclick="openCategory('Cartoon')">
+<img src="./posters/cartoon.jpg" onerror="this.style.display='none'" alt="">
+<strong>Cartoon Movies</strong>
+</div>
 
-  <div class="category" onclick="openCategory('Cartoon')">
-   <img src="./posters/cartoon.jpg" alt="" onerror="this.style.display='none'">
-   <span>Cartoon Movies</span>
-  </div>
-
- </div>
+</div>
 </section>
 
 <section id="moviePage">
- <button class="back-btn" onclick="goHome()">← Back</button>
- <h2 class="section-title" id="categoryTitle"></h2>
- <div class="movie-grid" id="movieList"></div>
+<button class="back" onclick="goHome()">← Back</button>
+<h2 id="categoryTitle"></h2>
+<div id="movieList" class="movie-grid"></div>
+</section>
+
+<section id="adminPage">
+<button class="back" onclick="goHome()">← HOME</button>
+<h2>Add Movie Catalogue</h2>
+
+<div class="form-box">
+
+<label>Movie Name</label>
+<input id="movieName" placeholder="Enter movie name">
+
+<label>Category</label>
+<select id="category">
+<option value="Bollywood">Bollywood Movies</option>
+<option value="Hollywood">Hollywood Movies</option>
+<option value="South">South Movies</option>
+<option value="Cartoon">Cartoon Movies</option>
+</select>
+
+<label>Language</label>
+<select id="language">
+<option>Hindi</option>
+<option>English</option>
+<option>Telugu</option>
+<option>Tamil</option>
+<option>Odia</option>
+<option>Other</option>
+</select>
+
+<label>Movie Poster Upload</label>
+<input id="posterFile" type="file" accept="image/*">
+<img id="posterPreview" class="preview" alt="">
+
+<h3>Quality & Price</h3>
+
+<div class="price-row">
+<span>360p Price (₹)</span>
+<input id="p360" type="number" min="0" value="20">
+</div>
+<div class="price-row">
+<span>480p Price (₹)</span>
+<input id="p480" type="number" min="0" value="30">
+</div>
+<div class="price-row">
+<span>720p Price (₹)</span>
+<input id="p720" type="number" min="0" value="40">
+</div>
+<div class="price-row">
+<span>1080p Price (₹)</span>
+<input id="p1080" type="number" min="0" value="50">
+</div>
+<div class="price-row">
+<span>4K Price (₹)</span>
+<input id="p4k" type="number" min="0" value="80">
+</div>
+
+<label>QR Code Upload (Optional)</label>
+<input id="qrFile" type="file" accept="image/*">
+<img id="qrPreview" class="qr-preview" alt="">
+
+<label>Information Link (Optional)</label>
+<input id="infoLink" type="url" placeholder="https://example.com">
+
+<button class="save" onclick="addMovie()">SAVE MOVIE</button>
+
+<p style="font-size:12px;color:#aab5c8">
+This browser-only form saves catalogue entries locally. It does not publish files to GitHub.
+</p>
+
+</div>
 </section>
 
 </main>
 
-<footer>
- LT MOVIE DOWNLOAD
-</footer>
+<footer>LT MOVIE DOWNLOAD</footer>
 
 <script>
-let allMovies = [];
-let currentCategory = "";
-let selectedQualities = {};
+let movies=[];
+let currentCategory="";
+let posterData="";
+let qrData="";
 
-const qualityPrices = [
- {name:"360p",price:20},
- {name:"480p",price:30},
- {name:"720p",price:40},
- {name:"1080p",price:50},
- {name:"4K",price:80}
-];
+const qualityNames=["360p","480p","720p","1080p","4K"];
 
-async function loadMovies(){
- const list = document.getElementById("movieList");
- list.innerHTML = '<div class="empty">Loading catalogue...</div>';
-
+function loadLocal(){
  try{
-  const response = await fetch("./movies.json", {cache:"no-store"});
-  if(!response.ok) throw new Error("movies.json not found");
-
-  const data = await response.json();
-  allMovies = Array.isArray(data) ? data : [];
-
-  if(currentCategory){
-   renderMovies(currentCategory);
-  }
- }catch(error){
-  allMovies = [];
-  if(currentCategory){
-   list.innerHTML = '<div class="empty">Movie catalogue could not be loaded. Please check movies.json.</div>';
-  }
- }
+  movies=JSON.parse(localStorage.getItem("lt_movies")||"[]");
+  if(!Array.isArray(movies)) movies=[];
+ }catch(e){movies=[];}
 }
 
-function openCategory(category){
- currentCategory = category;
- document.getElementById("homePage").style.display = "none";
- document.getElementById("moviePage").style.display = "block";
- document.getElementById("categoryTitle").textContent = category + " Movies";
- document.getElementById("searchBox").value = "";
- renderMovies(category);
+function saveLocal(){
+ try{
+  localStorage.setItem("lt_movies",JSON.stringify(movies));
+ }catch(e){
+  alert("Storage is full. Try a smaller poster image.");
+ }
 }
 
 function goHome(){
- currentCategory = "";
- document.getElementById("homePage").style.display = "block";
- document.getElementById("moviePage").style.display = "none";
- document.getElementById("searchBox").value = "";
+ currentCategory="";
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("moviePage").style.display="none";
+ document.getElementById("adminPage").style.display="none";
+ document.getElementById("search").value="";
 }
 
-function renderMovies(category, searchText=""){
- const list = document.getElementById("movieList");
- const search = searchText.toLowerCase();
+function openCategory(category){
+ currentCategory=category;
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("adminPage").style.display="none";
+ document.getElementById("moviePage").style.display="block";
+ document.getElementById("categoryTitle").textContent=category+" Movies";
+ document.getElementById("search").value="";
+ renderMovies();
+}
 
- const movies = allMovies.filter(movie =>
-  movie.category === category &&
-  (movie.name || "").toLowerCase().includes(search)
- );
+function openAdmin(){
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("moviePage").style.display="none";
+ document.getElementById("adminPage").style.display="block";
+}
 
- if(movies.length === 0){
-  list.innerHTML = '<div class="empty">No movies available in this category.</div>';
+function readImage(input,callback,preview){
+ const file=input.files[0];
+ if(!file)return;
+
+ if(file.size>700000){
+  alert("Please select an image smaller than 700 KB.");
+  input.value="";
   return;
  }
 
- list.innerHTML = movies.map((movie,index)=>{
-  const movieId = String(movie.id || (category + index));
-  const poster = safeImage(movie.poster);
-
-  return `
-   <div class="movie-card">
-    <img src="${poster}" alt="Movie poster"
-      onerror="this.src='';this.style.background='#26344b'">
-    <div class="movie-info">
-     <h3>${escapeHTML(movie.name || "Untitled")}</h3>
-     <p>${escapeHTML(movie.language || category)}</p>
-     <div class="quality">
-      ${qualityPrices.map(q=>`
-       <button class="${selectedQualities[movieId]===q.name?'active':''}"
-        onclick="selectQuality('${escapeJS(movieId)}','${q.name}',this)">
-        ${q.name} ₹${q.price}
-       </button>
-      `).join("")}
-     </div>
-     <p class="selection" id="selection-${escapeHTML(movieId)}">
-      Select a quality
-     </p>
-    </div>
-   </div>
-  `;
- }).join("");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  callback(reader.result);
+  preview.src=reader.result;
+ };
+ reader.readAsDataURL(file);
 }
 
-function selectQuality(movieId,quality,button){
- selectedQualities[movieId] = quality;
+document.getElementById("posterFile").addEventListener("change",function(){
+ readImage(this,value=>posterData=value,document.getElementById("posterPreview"));
+});
 
- const card = button.closest(".movie-card");
- card.querySelectorAll(".quality button").forEach(btn=>{
-  btn.classList.remove("active");
+document.getElementById("qrFile").addEventListener("change",function(){
+ readImage(this,value=>qrData=value,document.getElementById("qrPreview"));
+});
+
+function addMovie(){
+ const name=document.getElementById("movieName").value.trim();
+ const category=document.getElementById("category").value;
+ const language=document.getElementById("language").value;
+ const infoLink=document.getElementById("infoLink").value.trim();
+
+ if(!name){
+  alert("Please enter movie name.");
+  return;
+ }
+ if(!posterData){
+  alert("Please upload a poster.");
+  return;
+ }
+
+ const prices={
+  "360p":Number(document.getElementById("p360").value),
+  "480p":Number(document.getElementById("p480").value),
+  "720p":Number(document.getElementById("p720").value),
+  "1080p":Number(document.getElementById("p1080").value),
+  "4K":Number(document.getElementById("p4k").value)
+ };
+
+ if(Object.values(prices).some(p=>!Number.isFinite(p)||p<0)){
+  alert("Please enter valid prices.");
+  return;
+ }
+
+ if(infoLink && !/^https?:\/\//i.test(infoLink)){
+  alert("Please enter a valid http or https link.");
+  return;
+ }
+
+ movies.push({
+  id:Date.now().toString(),
+  name,category,language,
+  poster:posterData,
+  qr:qrData,
+  infoLink,
+  prices
  });
+
+ saveLocal();
+
+ document.getElementById("movieName").value="";
+ document.getElementById("posterFile").value="";
+ document.getElementById("qrFile").value="";
+ document.getElementById("infoLink").value="";
+ document.getElementById("posterPreview").src="";
+ document.getElementById("qrPreview").src="";
+ posterData="";
+ qrData="";
+
+ alert("Movie catalogue saved in this browser.");
+}
+
+function renderMovies(){
+ const list=document.getElementById("movieList");
+ const query=document.getElementById("search").value.toLowerCase();
+
+ const filtered=movies.filter(m=>
+ m.category===currentCategory &&
+ m.name.toLowerCase().includes(query)
+ );
+
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">No movies available in this category.</div>';
+  return;
+ }
+
+ list.innerHTML=filtered.map(m=>`
+ <div class="movie">
+  <img src="${m.poster}" alt="Poster">
+  <div class="info">
+   <h3>${escapeHTML(m.name)}</h3>
+   <p>${escapeHTML(m.language)}</p>
+   <h4 style="color:#ffca28">Quality & Price</h4>
+   <div class="qualities">
+   ${qualityNames.map(q=>`
+    <button onclick="selectQuality(this,'${escapeJS(m.id)}','${q}')">
+    ${q} ₹${m.prices[q]}
+    </button>
+   `).join("")}
+   </div>
+   <p class="selection">Select quality</p>
+   ${m.qr?`<p>QR Code</p><img src="${m.qr}" alt="QR Code" style="width:110px;height:110px;object-fit:contain">`:""}
+   ${m.infoLink?`<p><a href="${escapeHTML(m.infoLink)}" target="_blank" rel="noopener" style="color:#ffca28">Information Link</a></p>`:""}
+  </div>
+ </div>
+ `).join("");
+}
+
+function selectQuality(button,id,quality){
+ const card=button.closest(".movie");
+ card.querySelectorAll(".qualities button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
-
- const selected = qualityPrices.find(q=>q.name===quality);
- const label = card.querySelector(".selection");
-
- if(selected){
-  label.textContent = "Selected: " + selected.name + " — ₹" + selected.price;
+ const movie=movies.find(m=>m.id===id);
+ if(movie){
+  card.querySelector(".selection").textContent=
+  "Selected: "+quality+" | ₹"+movie.prices[quality];
  }
 }
 
-function searchMovies(){
- if(!currentCategory) return;
- const value = document.getElementById("searchBox").value;
- renderMovies(currentCategory,value);
-}
-
-function safeImage(path){
- if(typeof path !== "string") return "";
- if(path.startsWith("./") || path.startsWith("posters/")) return path;
- return "";
-}
-
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g, char => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
 function escapeJS(value){
  return String(value).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
 }
 
-loadMovies();
+loadLocal();
 </script>
-
 </body>
 </html>
