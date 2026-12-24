@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b14">
 <title>LT MOVIE DOWNLOAD</title>
 
@@ -22,10 +22,56 @@ button{border:0;border-radius:7px;padding:10px 13px;font-weight:bold;cursor:poin
 .back{background:#26364d;color:white;margin:12px 0}
 main{padding:10px;min-height:65vh}
 .hidden{display:none!important}
-.categories{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.category{background:linear-gradient(135deg,#1d2a42,#111827);border:1px solid #2a3b56;border-radius:12px;padding:27px 8px;text-align:center;cursor:pointer}
-.category h3{font-size:15px;color:#ffca28}
-.category p{font-size:11px;color:#aaa;margin-top:7px}
+
+/* CATEGORY POSTERS */
+.categories{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.category{
+ position:relative;
+ height:155px;
+ border:1px solid #34445c;
+ border-radius:12px;
+ overflow:hidden;
+ cursor:pointer;
+ background:#172338;
+}
+.category img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+.category:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent 25%,rgba(0,0,0,.88));
+}
+.category h3{
+ position:absolute;
+ z-index:2;
+ bottom:25px;
+ left:5px;
+ right:5px;
+ text-align:center;
+ color:#ffda45;
+ font-size:14px;
+ text-shadow:0 2px 5px #000;
+}
+.category p{
+ position:absolute;
+ z-index:2;
+ bottom:9px;
+ left:0;
+ right:0;
+ text-align:center;
+ font-size:10px;
+ color:white;
+}
+
 .section-title{font-size:17px;margin:12px 0}
 .movies{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .movie{background:#151f30;border:1px solid #29364d;border-radius:10px;overflow:hidden}
@@ -35,6 +81,7 @@ main{padding:10px;min-height:65vh}
 .movie-info p{font-size:11px;color:#aaa;margin-bottom:8px}
 .quality{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px;background:#202d42;border-radius:5px;margin-top:6px;font-size:12px}
 .download{background:#ffca28;color:#111;padding:7px 9px;font-size:10px;text-decoration:none;border-radius:5px;font-weight:bold;white-space:nowrap}
+
 .form-box{background:#151f30;border:1px solid #29364d;border-radius:10px;padding:12px}
 .form-box h3{font-size:16px;margin-bottom:15px}
 .field{margin-bottom:12px}
@@ -71,18 +118,31 @@ footer{text-align:center;padding:20px;color:#777;font-size:11px;border-top:1px s
 
 <section id="homePage">
 <div class="categories">
+
 <div class="category" onclick="openCategory('Bollywood')">
-<h3>Bollywood Movies</h3><p>View Movies</p>
+<img src="posters/bollywood.jpg" alt="Bollywood Movies">
+<h3>Bollywood Movies</h3>
+<p>View Movies</p>
 </div>
+
 <div class="category" onclick="openCategory('Hollywood')">
-<h3>Hollywood Movies</h3><p>View Movies</p>
+<img src="posters/hollywood.jpg" alt="Hollywood Movies">
+<h3>Hollywood Movies</h3>
+<p>View Movies</p>
 </div>
+
 <div class="category" onclick="openCategory('South')">
-<h3>South Movies</h3><p>View Movies</p>
+<img src="posters/south.jpg" alt="South Movies">
+<h3>South Movies</h3>
+<p>View Movies</p>
 </div>
+
 <div class="category" onclick="openCategory('Cartoon')">
-<h3>Cartoon Movies</h3><p>View Movies</p>
+<img src="posters/cartoon.jpg" alt="Cartoon Movies">
+<h3>Cartoon Movies</h3>
+<p>View Movies</p>
 </div>
+
 </div>
 </section>
 
@@ -133,7 +193,7 @@ footer{text-align:center;padding:20px;color:#777;font-size:11px;border-top:1px s
 </div>
 
 <h3 class="quality-heading">Select Quality, Price & Download Link</h3>
-<p class="hint">क्वालिटी पर टिक लगाएँ। उसकी कीमत और अपनी अधिकृत वीडियो फाइल का HTTPS डाउनलोड लिंक भरें।</p>
+<p class="hint">अपनी अधिकृत वीडियो फाइल की उपलब्ध क्वालिटी चुनें और उसका लिंक भरें।</p>
 
 <div id="qualityInputs"></div>
 
@@ -145,7 +205,7 @@ footer{text-align:center;padding:20px;color:#777;font-size:11px;border-top:1px s
 <button class="save" onclick="saveMovie()">SAVE MOVIE</button>
 
 <p class="hint" style="margin-top:12px">
-यह टेस्ट फॉर्म अभी इसी ब्राउज़र में डेटा सेव करता है। GitHub पर फाइल या मूवी अपने आप अपलोड नहीं होती।
+यह टेस्ट फॉर्म केवल इसी ब्राउज़र में मूवी सेव करता है। GitHub पर अपने आप अपलोड नहीं करता।
 </p>
 </div>
 </section>
@@ -167,229 +227,213 @@ let movies=[];
 let currentCategory="";
 
 try{
-movies=JSON.parse(localStorage.getItem("lt_movie_catalog_v4")||"[]");
-if(!Array.isArray(movies))movies=[];
+ movies=JSON.parse(localStorage.getItem("lt_movie_catalog_v4")||"[]");
+ if(!Array.isArray(movies))movies=[];
 }catch(e){movies=[];}
 
 function createQualityInputs(){
-document.getElementById("qualityInputs").innerHTML=
-qualityOptions.map((q,i)=>`
-<div class="quality-row">
-<label class="quality-check">
-<input type="checkbox" id="check${i}">
-${q.name}
-</label>
-<div class="quality-fields">
-<input type="number" id="price${i}" value="${q.price}" min="0" placeholder="Price ₹" disabled>
-<input type="url" id="link${i}" placeholder="HTTPS Download Link" disabled>
-</div>
-</div>
-`).join("");
+ document.getElementById("qualityInputs").innerHTML=
+ qualityOptions.map((q,i)=>`
+ <div class="quality-row">
+ <label class="quality-check">
+ <input type="checkbox" id="check${i}">
+ ${q.name}
+ </label>
+ <div class="quality-fields">
+ <input type="number" id="price${i}" value="${q.price}" min="0" placeholder="Price ₹" disabled>
+ <input type="url" id="link${i}" placeholder="HTTPS Download Link" disabled>
+ </div>
+ </div>
+ `).join("");
 
-qualityOptions.forEach((q,i)=>{
-document.getElementById("check"+i).addEventListener("change",e=>{
-document.getElementById("price"+i).disabled=!e.target.checked;
-document.getElementById("link"+i).disabled=!e.target.checked;
-});
-});
+ qualityOptions.forEach((q,i)=>{
+ document.getElementById("check"+i).addEventListener("change",e=>{
+ document.getElementById("price"+i).disabled=!e.target.checked;
+ document.getElementById("link"+i).disabled=!e.target.checked;
+ });
+ });
 }
 
 createQualityInputs();
 
 function showPage(id){
-["homePage","moviePage","addPage"].forEach(x=>{
-document.getElementById(x).classList.add("hidden");
-});
-document.getElementById(id).classList.remove("hidden");
+ ["homePage","moviePage","addPage"].forEach(x=>{
+ document.getElementById(x).classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
 }
 
 function goHome(){
-currentCategory="";
-document.getElementById("search").value="";
-showPage("homePage");
+ currentCategory="";
+ document.getElementById("search").value="";
+ showPage("homePage");
 }
 
 function openCategory(cat){
-currentCategory=cat;
-document.getElementById("categoryTitle").textContent=cat+" Movies";
-showPage("moviePage");
-renderMovies();
+ currentCategory=cat;
+ document.getElementById("categoryTitle").textContent=cat+" Movies";
+ showPage("moviePage");
+ renderMovies();
 }
 
-function openAdd(){
-showPage("addPage");
-}
+function openAdd(){showPage("addPage");}
 
 function previewPoster(){
-const file=document.getElementById("poster").files[0];
-const preview=document.getElementById("posterPreview");
-
-if(!file){
-preview.style.display="none";
-return;
-}
-if(!file.type.startsWith("image/")){
-alert("Please select an image file.");
-document.getElementById("poster").value="";
-return;
-}
-if(file.size>700*1024){
-alert("Poster must be under 700 KB.");
-document.getElementById("poster").value="";
-return;
-}
-
-const reader=new FileReader();
-reader.onload=e=>{
-preview.src=e.target.result;
-preview.style.display="block";
-};
-reader.readAsDataURL(file);
-}
-
-function saveMovie(){
-const name=document.getElementById("movieName").value.trim();
-const category=document.getElementById("category").value;
-const language=document.getElementById("language").value;
-const file=document.getElementById("poster").files[0];
-const infoLink=document.getElementById("infoLink").value.trim();
-
-if(!name){alert("Enter movie name.");return;}
-if(!file){alert("Upload movie poster.");return;}
-if(infoLink && !validURL(infoLink)){
-alert("Enter a valid Information Link.");return;
-}
-
-const qualities=[];
-
-for(let i=0;i<qualityOptions.length;i++){
-if(document.getElementById("check"+i).checked){
-const price=document.getElementById("price"+i).value.trim();
-const link=document.getElementById("link"+i).value.trim();
-
-if(price===""||Number(price)<0){
-alert("Enter a valid price for "+qualityOptions[i].name);return;
-}
-if(!validURL(link)){
-alert("Enter a valid HTTPS download link for "+qualityOptions[i].name);return;
-}
-
-qualities.push({
-name:qualityOptions[i].name,
-price:Number(price),
-link:link
-});
-}
-}
-
-if(qualities.length===0){
-alert("Select at least one quality.");return;
-}
-
-const reader=new FileReader();
-reader.onload=e=>{
-const movie={
-id:Date.now(),
-name:name,
-category:category,
-language:language,
-poster:e.target.result,
-qualities:qualities,
-infoLink:infoLink
-};
-
-try{
-movies.push(movie);
-localStorage.setItem("lt_movie_catalog_v4",JSON.stringify(movies));
-}catch(err){
-movies.pop();
-alert("Browser storage full. Use a smaller poster.");
-return;
-}
-
-alert("Movie saved in this browser!");
-resetForm();
-openCategory(category);
-};
-reader.readAsDataURL(file);
+ const file=document.getElementById("poster").files[0];
+ const preview=document.getElementById("posterPreview");
+ if(!file){preview.style.display="none";return;}
+ if(!file.type.startsWith("image/")){
+ alert("Please select an image file.");
+ document.getElementById("poster").value="";
+ return;
+ }
+ if(file.size>700*1024){
+ alert("Poster must be under 700 KB.");
+ document.getElementById("poster").value="";
+ return;
+ }
+ const reader=new FileReader();
+ reader.onload=e=>{
+ preview.src=e.target.result;
+ preview.style.display="block";
+ };
+ reader.readAsDataURL(file);
 }
 
 function validURL(value){
-try{
-const u=new URL(value);
-return u.protocol==="https:";
-}catch(e){return false;}
+ try{
+ const u=new URL(value);
+ return u.protocol==="https:";
+ }catch(e){return false;}
+}
+
+function saveMovie(){
+ const name=document.getElementById("movieName").value.trim();
+ const category=document.getElementById("category").value;
+ const language=document.getElementById("language").value;
+ const file=document.getElementById("poster").files[0];
+ const infoLink=document.getElementById("infoLink").value.trim();
+
+ if(!name){alert("Enter movie name.");return;}
+ if(!file){alert("Upload movie poster.");return;}
+ if(infoLink&&!validURL(infoLink)){
+ alert("Enter a valid Information Link.");return;
+ }
+
+ const qualities=[];
+
+ for(let i=0;i<qualityOptions.length;i++){
+ if(document.getElementById("check"+i).checked){
+ const price=document.getElementById("price"+i).value.trim();
+ const link=document.getElementById("link"+i).value.trim();
+
+ if(price===""||Number(price)<0){
+ alert("Enter a valid price for "+qualityOptions[i].name);return;
+ }
+ if(!validURL(link)){
+ alert("Enter a valid HTTPS link for "+qualityOptions[i].name);return;
+ }
+
+ qualities.push({
+ name:qualityOptions[i].name,
+ price:Number(price),
+ link:link
+ });
+ }
+ }
+
+ if(!qualities.length){
+ alert("Select at least one quality.");return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=e=>{
+ const movie={
+ id:Date.now(),
+ name,category,language,
+ poster:e.target.result,
+ qualities,infoLink
+ };
+
+ try{
+ movies.push(movie);
+ localStorage.setItem("lt_movie_catalog_v4",JSON.stringify(movies));
+ }catch(err){
+ movies.pop();
+ alert("Browser storage full. Use a smaller poster.");
+ return;
+ }
+
+ alert("Movie saved in this browser!");
+ resetForm();
+ openCategory(category);
+ };
+ reader.readAsDataURL(file);
 }
 
 function resetForm(){
-document.getElementById("movieName").value="";
-document.getElementById("poster").value="";
-document.getElementById("posterPreview").style.display="none";
-document.getElementById("infoLink").value="";
-
-qualityOptions.forEach((q,i)=>{
-document.getElementById("check"+i).checked=false;
-document.getElementById("price"+i).value=q.price;
-document.getElementById("link"+i).value="";
-document.getElementById("price"+i).disabled=true;
-document.getElementById("link"+i).disabled=true;
-});
+ document.getElementById("movieName").value="";
+ document.getElementById("poster").value="";
+ document.getElementById("posterPreview").style.display="none";
+ document.getElementById("infoLink").value="";
+ qualityOptions.forEach((q,i)=>{
+ document.getElementById("check"+i).checked=false;
+ document.getElementById("price"+i).value=q.price;
+ document.getElementById("link"+i).value="";
+ document.getElementById("price"+i).disabled=true;
+ document.getElementById("link"+i).disabled=true;
+ });
 }
 
 function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 function safeLink(value){
-try{
-const u=new URL(value);
-if(u.protocol==="https:")return escapeHTML(u.href);
-}catch(e){}
-return "#";
+ try{
+ const u=new URL(value);
+ if(u.protocol==="https:")return escapeHTML(u.href);
+ }catch(e){}
+ return "#";
 }
 
 function renderMovies(){
-const query=document.getElementById("search").value.toLowerCase();
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=movies.filter(m=>
+ m.category===currentCategory &&
+ m.name.toLowerCase().includes(query)
+ );
 
-const list=movies.filter(m=>
-m.category===currentCategory &&
-m.name.toLowerCase().includes(query)
-);
+ const container=document.getElementById("movieList");
 
-const container=document.getElementById("movieList");
+ if(!list.length){
+ container.innerHTML='<div class="empty">No movies added yet.</div>';
+ return;
+ }
 
-if(!list.length){
-container.innerHTML='<div class="empty">No movies added yet.</div>';
-return;
-}
-
-container.innerHTML=list.map(m=>`
-<div class="movie">
-<img src="${m.poster}" alt="Movie poster">
-<div class="movie-info">
-<h3>${escapeHTML(m.name)}</h3>
-<p>${escapeHTML(m.language)}</p>
-${(m.qualities||[]).map(q=>`
-<div class="quality">
-<span>
-<b>${escapeHTML(q.name)}</b><br>
-₹${Number(q.price)}
-</span>
-<a class="download" href="${safeLink(q.link)}"
-target="_blank" rel="noopener noreferrer"
-download>DOWNLOAD</a>
-</div>
-`).join("")}
-${m.infoLink?`
-<p style="margin-top:10px">
-<a href="${safeLink(m.infoLink)}" target="_blank"
-rel="noopener noreferrer" style="color:#ffca28">
-More Information</a></p>`:""}
-</div>
-</div>
-`).join("");
+ container.innerHTML=list.map(m=>`
+ <div class="movie">
+ <img src="${m.poster}" alt="Movie poster">
+ <div class="movie-info">
+ <h3>${escapeHTML(m.name)}</h3>
+ <p>${escapeHTML(m.language)}</p>
+ ${(m.qualities||[]).map(q=>`
+ <div class="quality">
+ <span><b>${escapeHTML(q.name)}</b><br>₹${Number(q.price)}</span>
+ <a class="download" href="${safeLink(q.link)}"
+ target="_blank" rel="noopener noreferrer">DOWNLOAD</a>
+ </div>
+ `).join("")}
+ ${m.infoLink?`
+ <p style="margin-top:10px">
+ <a href="${safeLink(m.infoLink)}" target="_blank"
+ rel="noopener noreferrer" style="color:#ffca28">More Information</a>
+ </p>`:""}
+ </div>
+ </div>
+ `).join("");
 }
 </script>
 </body>
